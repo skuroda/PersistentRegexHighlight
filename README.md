@@ -42,6 +42,11 @@ A boolean value that specifies if highlighting should occur when a view is loade
 
 A boolean value that specifies if highlighting should occur as modifications are made.
 
+`on_save`:
+
+Refresh highlighting after a file is saved. Defaults to `false`. For large files,
+set `"on_save": true` and `"on_modify": false` to refresh only on save while editing.
+
 `disable_pattern`:
 
 An array containing file patterns to ignore. Note these use Unix style patterns. Patterns are compared against the absolute path for the current file.
