@@ -14,6 +14,9 @@
 	// If highlighting should occur as modifications happen
 	"on_modify": true,
 
+	// Refresh highlighting after saving a file
+	"on_save": false,
+
 	// File pattern to disable on. Should be specified as Unix style patterns
 	// Note, this looks at the absolute path to match the pattern. So if trying
 	// ignore a single file (e.g. README.md), you will need to specify "**/README.md"

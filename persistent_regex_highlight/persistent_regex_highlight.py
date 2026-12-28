@@ -9,6 +9,7 @@ SETTINGS = [
     "enabled",
     "on_load",
     "on_modify",
+    "on_save",
     "disable_pattern",
     "max_file_size",
     "whitelist_folders",
@@ -107,6 +108,11 @@ class PersistentRegexHighlightEvents(sublime_plugin.EventListener):
     def on_load_async(self, view):
         settings = get_settings(view)
         if settings.get("on_load"):
+            self.try_run_command(view, settings)
+
+    def on_post_save_async(self, view):
+        settings = get_settings(view)
+        if settings.get("on_save"):
             self.try_run_command(view, settings)
 
     def on_modified_async(self, view):
